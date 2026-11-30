@@ -107,8 +107,34 @@ Parfois, la solution des exercices n'est pas mise, en général parce que l'exer
   Calculer la somme suivante: \[\sum_{1\leq i,j\leq n} \lvert i - j \rvert\]
 \end{exercise}
 
-% fin somme
-\section{Arithmétique et coefficients binomiaux}
+\section{Arithmétique}
+\subsection{valuations $p$-adiques}%
+\label{sub:valuations $p$-adiques}
+
+\begin{exercise}
+    \leavevmode
+    \begin{enumerate}
+        \item Montrer à l'aide des valuations $p$-adiques que $ab=(a\wedge b)(a\vee b)$ pour $a, b \in \mathbb{N}^*$. Déterminer alors tout les couples $(a, b) \in (\mathbb{N}^*)^2$ tels que $a\wedge b = 12$ et $a \vee b = 504$.
+        \item Soit $p$ premier et $n \in~\mathbb{N}^*$. Montrer que $v_p(n!) = \sum_{k\geq_1} \left\lfloor \frac{n}{p^k} \right\rfloor$. 
+        \item Par combien de zéros se termine l'écriture décimale de $1000!$
+        \item Montrer que pour tout $n\geq 2$, le nombre $H_n = 1+\frac{1}{2}+\frac{1}{3}+ \cdots+\frac{1}{n}$ n'est pas un entier.
+        \item Montrer que $\binom{n}{2n}$ est pair pour tout $n\geq 1$.
+    \end{enumerate}
+    \begin{solution}
+        \begin{enumerate}
+            \item Utiliser la définition du pgcd et du ppcm avec les valuations $p$-adiques et ne pas oublier que $\max (a, b) + \min (a, b) = a+b$ 
+            \item On dénombrera pour chaque $k$ les multiples de $p^k$ dans dans $1, n$. 
+
+                Compter les multiples et compter combien de fois ils apparaissent.
+            \item Se servir de la question précédente en calculant la valuation $5$-adique.
+            \item On pourra poser $L=1\vee 2 \vee \cdots \vee n$, $k$ tel que $2^k \leq n \leq 2^{k+1}$, et étudier la valuation $2$-adique de chaque terme de $L H_n$. Ce qui permet d'isoler un terme en particulier ce qui permet de conclure.
+            \item On pourra écrire $v_2\left(\binom{2n}{n} \right)= \sum_{k\geq 1} \left(\left\lfloor \frac{2n}{2^k}\right\rfloor - 2\left\lfloor \frac{n}{2^k}\right\rfloor\right)$ 
+                et choisir un bon indice $k$. On cherche donc un $k$ tel que $\left(\left\lfloor \frac{2n}{2^k}\right\rfloor - 2\left\lfloor \frac{n}{2^k}\right\rfloor\right)$ n'est pas nul ce qui permet immédiatement d'avoir que $\binom{2n}{n}$ est divisible par $2$ 
+        \end{enumerate}
+    \end{solution}
+\end{exercise}
+
+\subsection{Arithmétique et coefficients binomiaux}
 Il n'y aura surement qu'un exercice ici, il est assez inclassable. 
 \begin{exercise}
 
