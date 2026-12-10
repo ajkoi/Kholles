@@ -23,7 +23,7 @@ Parfois, la solution des exercices n'est pas mise, en général parce que l'exer
 \section{Applications et fonctions}
 \subsection{Bijections, injections etc etc}
 
-\begin{exercise}[Une bijection de $\mathbb{R} \to { ]-1, 1[ }$\\]
+\begin{exercise}[Une bijection de $\mathbb{R} \to { ]-1, 1[ }$]
   Soit $f:\R \to \R$, $f(x) = \frac{x}{1+\abs{x}}$
   \begin{enumerate}
 
@@ -35,7 +35,7 @@ Parfois, la solution des exercices n'est pas mise, en général parce que l'exer
   \end{enumerate}
 \end{exercise}
 
-\begin{exercise}[Images directes et réciproques\\]
+\begin{exercise}[Images directes et réciproques]
   Soit $f:E\to F$, $A,B\subset E$ et $C,D \subset F$
   \begin{enumerate}
     \item Montrer que $f(A\cap B) \subset f(A)\cap f(B)$ et que $f^{-1}(C\cap D) = f^{-1}(C)\cap f^{-1}(D)$.
@@ -44,7 +44,7 @@ Parfois, la solution des exercices n'est pas mise, en général parce que l'exer
     \item Montrer que $f(f^{-1}(C)) = C\cap f(E)$ et que $A\subset f^{-1}(f(A))$.
   \end{enumerate}
 \end{exercise}
-\begin{exercise}[Propriétés de relations binaires\\]
+\begin{exercise}[Propriétés de relations binaires]
   On considère sur $\R$ les relation $x\mathcal{R}_1y \lfa \abs{x-y}\leq1$, $x\mathcal{R}_2y \lfa x-y \in \mathbb{Q}$, $x\mathcal{R}_3y \lfa \abs{x}\leq\abs{y}$.
   \begin{enumerate}
 
@@ -137,12 +137,10 @@ Parfois, la solution des exercices n'est pas mise, en général parce que l'exer
 \subsection{Arithmétique et coefficients binomiaux}
 Il n'y aura surement qu'un exercice ici, il est assez inclassable. 
 \begin{exercise}
-
   Montrer que $n$ est premier si et seulement si $\forall k \in \llbracket 1~;~n-1\rrbracket$, $n\mid\binom{n}{k}$
 \end{exercise}
 
 \begin{solution}
-
   Sens $\Rightarrow$ plutôt facile, bien penser a dire que n est premier pour pouvoir le factoriser
 
   Sens $\Leftarrow$:
@@ -155,13 +153,11 @@ Il n'y aura surement qu'un exercice ici, il est assez inclassable.
 \label{sub:Calcul de valeur trigonométrique }
 
 \begin{exercise}
-
   Calculer:
   \[\cos\left(\frac{\pi}{7}\right)\cos\left(\frac{2\pi}{7}\right)\cos\left(\frac{3\pi}{7}\right)\]
 \end{exercise}
 
 \begin{solution}
-
   Multiplier par $\sin\left(\frac{\pi}{7}\right)$ et remarquer que $\sin\left(\frac{3\pi}{7}\right) = \sin\left(\frac{4\pi}{7}\right)$
 
 \end{solution}
@@ -176,7 +172,6 @@ Il n'y aura surement qu'un exercice ici, il est assez inclassable.
 \label{sub:Avec des fonctions trigonométrique à étudier}
 
 \begin{exercise}
-
   Soit $f:x \mapsto \arcsin\left(2x\sqrt{(1-x^2)}\right)$
   \begin{itemize}
     \item Donner son ensemble de définition et de dérivation
@@ -276,5 +271,38 @@ Il n'y aura surement qu'un exercice ici, il est assez inclassable.
     \end{enumerate}
 \end{exercise}
 
+\section{Groupes, anneaux, corps}%
+\label{sec:Groupes, anneaux, corps}
+
+\subsection{Groupes}%
+\label{sub:Groupes}
+
+\begin{exercise}
+    Soit $G = \left] -1;1\right[$ et la loi $\star$ telle que $x \star y = \frac{x+y}{1+xy}$. Montrer que $(G, \star)$ est un groupe. 
+\end{exercise}
+\begin{solution}
+    Il suffit de montrer que $(G,\star)$ est un magma associatif, ayant un élément neutre et dont tout les éléments sont inversibles: 
+    \begin{description}
+        \item[Magma] Montrer que c'est stable (on peut fixer $y$ puis dériver par rapport à $x$ et en déduire que l'image est bien dans $G$).
+        \item[Associatif] Faire le calcul.
+        \item[inversibles]  l'inverse de $x$ est $-x$.
+        \item[neutre]  0 est le neutre (faire le calcul).
+    \end{description}
+\end{solution}
+
+\subsection{Anneaux}%
+\label{sub:Anneaux}
+
+\begin{exercise}[Anneau de Boole]
+    Soit $(A, +, \times)$ un anneau tel que $\forall x \in A, x^2=x$. Calculer $2x$.
+\end{exercise}
+\begin{solution}
+    On remarque que:
+    \[
+        -x=(-x)^2=x
+    \]
+    
+    Donc $2x=0$
+\end{solution}
 
 \end{document}

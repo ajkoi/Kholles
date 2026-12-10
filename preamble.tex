@@ -33,6 +33,7 @@
 
 % Package de gestion des listes.
 \usepackage{enumitem}
+\setlist[description]{labelindent=1em, leftmargin=!}
 
 % Package de gestion du titre.
 \usepackage{titling}
@@ -91,45 +92,74 @@
 \usepackage{amssymb}
 \usepackage{stmaryrd}
 \usepackage{mathabx}
-% Package de gestion des théorèmes.
+% Package de gestion des théorèmes. 
+\usepackage{amsthm,thmtools}
 \usepackage{amsthm}
 
-\newtheorem{theorem}{Théorème}
-\newtheorem{lemma}[theorem]{Lemme}
-\newtheorem{conjecture}[theorem]{Conjecture}
-\newtheorem{definition}[theorem]{Définition}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{remark}[theorem]{Remarque}
-\newtheorem{example}[theorem]{Exemple}
 
+
+\declaretheoremstyle[
+  spaceabove=\topsep,
+  spacebelow=\topsep,
+  bodyfont=\normalfont,
+  headindent=0pt,
+  headfont=\bfseries,
+  headpunct={ },
+  postheadspace=\newline,
+  notebraces={[}{]},
+  notefont=\bfseries,
+  postheadhook=\hspace*{\parindent},
+]{plainupright}
+
+\declaretheoremstyle[
+  spaceabove=\topsep,
+  spacebelow=\topsep,
+  bodyfont=\normalfont,
+  headindent=0pt,
+  headfont=\bfseries,
+  headpunct={ : },
+  postheadspace=\newline,
+  notebraces={[}{]},
+  notefont=\bfseries,
+  postheadhook=\hspace*{\parindent},
+]{plainuprightremex}
+
+\declaretheorem[style=plainupright, name=Theorem, numbered=no]{mytheorem}
+\declaretheorem[style=plainupright, name=Théorème, numbered=no]{theorem}
+\declaretheorem[style=plainupright, name=Lemme, numbered=no]{lemma}
+\declaretheorem[style=plainupright, name=Conjecture, numbered=no]{conjecture}
+\declaretheorem[style=plainupright, name=Définition, numbered=no]{definition}
+\declaretheorem[style=plainupright, name=Proposition, numbered=no]{proposition}
+\declaretheorem[style=plainuprightremex, name=Remarque, numbered=no]{remark}
+\declaretheorem[style=plainuprightremex, name=Exemple(s), numbered=no]{example}
+
+\declaretheoremstyle[
+  headfont=\bfseries,
+  bodyfont=\normalfont,
+  qed=\qedsymbol,
+]{mystyle}
+
+\declaretheorem[style=mystyle, numbered=no, name=Preuve]{myproof}
 % Pour l'Expo d'ES
 \newtheorem{image}{Image}[subsection]
 
 
 
-\newtheoremstyle{exo}
-  {\topsep} % space above
-  {\topsep}   % space below
-  {}                   % body font: empty = upright
-  {}                   % indent
-  {\bfseries}
-  {}
-  {.5em}
-  {\thmname{#1}\thmnumber{ #2}\thmnote{ --- \normalfont\itshape #3}}   % heading font, punctuation, space after heading, heading spec
 % 
 
-% \newtheoremstyle{exo}
-%   {\topsep}{\topsep}
-%   {\normalfont}                 % upright body
-%   {0pt}
-%   {\bfseries}                   % heading font ("Exercice 2")
-%   {}                            % no punctuation after the heading
-%   {}%\newline}                    % body starts on the next line
-%   % {}
-%   {\thmname{#1}\thmnumber{ #2}\thmnote{ --- \normalfont\itshape #3}}
-\theoremstyle{exo}
-\newtheorem{exercise}{Exercice}[section]
-\newtheorem*{solution}{Solution}
+\declaretheoremstyle[
+    spaceabove=\topsep,
+    spacebelow=\topsep,
+    bodyfont=\normalfont,
+    headindent=0pt,
+    headfont=\bfseries,
+    postheadspace=\newline,
+    notebraces={\upshape[}{\upshape]},
+    notefont=\itshape,
+    postheadhook=\hspace*{\parindent},
+]{exo}
+\declaretheorem[style=exo, name=Exercice, numberwithin=subsection]{exercise}
+\declaretheorem[style=exo, name=Solution, numbered=no]{solution}
 
 \theoremstyle{plain}
 % Package de gestion des figures géométriques en maths.
@@ -159,6 +189,37 @@
   showtabs=false,                  
   tabsize=2
 }
+
 \lstset{style=mystyle}
+
+
+
+% Package de gestion des figures géométriques en maths.
+\usepackage[european, straightvoltages, cute inductors]{circuitikz}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+
+% unitées
+\usepackage{siunitx}
+\sisetup{
+     detect-all,
+     output-decimal-marker={,},
+     group-minimum-digits = 3,
+     group-separator={~},
+     number-unit-separator={~},
+     inter-unit-product={~},
+     list-separator = {, },
+     list-final-separator = { et },
+     range-phrase = --,
+     separate-uncertainty = true,
+     multi-part-units = single,
+     list-units = single,
+     range-units = single
+ }
+% chimie
+ \usepackage[version=4]{mhchem}
+% graphes
+\usepackage{pgfplots} 
+\pgfplotsset{width=0.9\linewidth,compat=1.9} 
 \newcommand{\lfa}{\Leftrightarrow}
 \newcommand{\N}{\mathbb{N}}
