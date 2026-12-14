@@ -1,5 +1,3 @@
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%% Premiers packages %%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -147,19 +145,54 @@
 
 % 
 
-\declaretheoremstyle[
-    spaceabove=\topsep,
-    spacebelow=\topsep,
-    bodyfont=\normalfont,
-    headindent=0pt,
-    headfont=\bfseries,
-    postheadspace=\newline,
-    notebraces={\upshape[}{\upshape]},
-    notefont=\itshape,
-    postheadhook=\hspace*{\parindent},
-]{exo}
-\declaretheorem[style=exo, name=Exercice, numberwithin=subsection]{exercise}
-\declaretheorem[style=exo, name=Solution, numbered=no]{solution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% Exercices et solutions %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xparse}
+\usepackage{environ}
+\usepackage[most]{tcolorbox}
+
+% --- Interrupteur des solutions -------------------------
+% Dans main.tex : \showsolutionstrue  ou  \showsolutionsfalse
+\newif\ifshowsolutions
+\showsolutionstrue
+
+% --- Difficulté : étoiles pleines / vides (3 au maximum) --
+\usepackage{pifont}
+\newcommand{\exodifficulty}[1]{%
+  \foreach \i in {1,2,3}{\ifnum\i>#1 \ding{73}\else\ding{72}\fi}%
+}
+
+% --- Environnement exercise -------------------------------
+% \begin{exercise}{difficulté}[titre optionnel] ... \end{exercise}
+\newcounter{exercise}[section]
+\renewcommand{\theexercise}{\thesection.\arabic{exercise}}
+
+\NewDocumentEnvironment{exercise}{m o}{%
+  \refstepcounter{exercise}%
+  \begin{tcolorbox}[
+    breakable,
+    enhanced jigsaw,
+    sharp corners,
+    colback=white,
+    colframe=black,
+    boxrule=0.5pt,
+    left=10pt, right=10pt, top=8pt, bottom=8pt,
+    before skip=1.2em, after skip=1em,
+  ]%
+  \noindent{\scshape Exercice~\theexercise}\ (\exodifficulty{#1})%
+  \IfValueT{#2}{\ \textemdash\ \textbf{#2}}\par\smallskip
+}{%
+  \end{tcolorbox}%
+}
+
+% --- Environnement solution (masquable, hors cadre) -------
+\NewEnviron{solution}{%
+  \ifshowsolutions
+    \par\noindent{\itshape\scshape Solution.}\ \BODY\par\medskip
+  \fi
+}
 
 \theoremstyle{plain}
 % Package de gestion des figures géométriques en maths.
