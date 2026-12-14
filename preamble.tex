@@ -10,6 +10,10 @@
 \usepackage[french]{babel}
 %\usepackage[british]{babel}
 
+% Police vectorielle (T1) et micro-typographie (justification plus fine).
+\usepackage{lmodern}
+\usepackage{microtype}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%% Modification de la mise en page %%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -86,13 +90,13 @@
 
 % Package général de gestion des maths.
 \usepackage{amsmath}
+\usepackage{mathtools}  % étend amsmath ; fournit \DeclarePairedDelimiter
 % Packages de gestion des symboles des maths.
 \usepackage{amssymb}
 \usepackage{stmaryrd}
 \usepackage{mathabx}
 % Package de gestion des théorèmes. 
 \usepackage{amsthm,thmtools}
-\usepackage{amsthm}
 
 
 
@@ -146,17 +150,78 @@
 % 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%% Exercices et solutions %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% Macros mathématiques %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Ensembles de nombres.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+% Valeur absolue et partie entière : \abs{x}, \abs*{\frac{a}{b}} (taille auto),
+% \floor{x}, \floor*{\frac{n}{p^k}}.
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+% Intervalles réels : \intoo{-1}{1} = ]-1 ; 1[ , \intcc = [a ; b] , \intoc = ]a ; b] , \intco = [a ; b[
+% (les \left/\right évitent l'espacement faux de "]-1" où le "-" serait pris pour une soustraction).
+\newcommand{\intoo}[2]{\left]#1\,;\,#2\right[}
+\newcommand{\intcc}[2]{\left[#1\,;\,#2\right]}
+\newcommand{\intoc}[2]{\left]#1\,;\,#2\right]}
+\newcommand{\intco}[2]{\left[#1\,;\,#2\right[}
+
+% Intervalle d'entiers : \ent{1}{n} = ⟦1 ; n⟧
+\newcommand{\ent}[2]{\llbracket #1\,;\,#2\rrbracket}
+
+\newcommand{\lfa}{\Leftrightarrow}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% Exercices, indications, réponses, solutions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{xparse}
 \usepackage{environ}
+\usepackage{etoolbox}
+\usepackage{multicol}
 \usepackage[most]{tcolorbox}
 
-% --- Interrupteur des solutions -------------------------
-% Dans main.tex : \showsolutionstrue  ou  \showsolutionsfalse
+% --- Liens (hyperref est chargé plus haut) -----------------
+\definecolor{linkblue}{rgb}{0.10,0.20,0.55}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue, urlcolor=linkblue, citecolor=linkblue,
+  pdftitle={Compilation de sujets de colles de maths -- Sup},
+}
+
+% --- Références intelligentes (après hyperref) --------------
+% \cref{ex-bijection} -> « l'exercice 1.1 », \cref{a,b} -> « les exercices 1.1 et 8.1 »
+\usepackage[french,nameinlink]{cleveref}
+\crefname{exercise}{l'exercice}{les exercices}
+\Crefname{exercise}{L'exercice}{Les exercices}
+
+% --- Version du document -----------------------------------
+% Choisie à la compilation avec  \def\collemode{...}  (voir build.sh) :
+%   enonce       : énoncés seuls
+%   indications  : énoncés + indications
+%   reponses     : énoncés + indications + réponses finales
+%   complet      : tout (défaut), solutions rédigées comprises
+% Compatibilité : l'ancien \def\hidesolutions équivaut à « enonce ».
+\ifdefined\collemode\else
+  \ifdefined\hidesolutions \def\collemode{enonce}\else \def\collemode{complet}\fi
+\fi
+
+\newif\ifshowindications
+\newif\ifshowreponses
 \newif\ifshowsolutions
-\showsolutionstrue
+\showindicationsfalse\showreponsesfalse\showsolutionsfalse
+\ifdefstring{\collemode}{enonce}{}{%
+\ifdefstring{\collemode}{indications}{\showindicationstrue}{%
+\ifdefstring{\collemode}{reponses}{\showindicationstrue\showreponsestrue}{%
+\ifdefstring{\collemode}{complet}{\showindicationstrue\showreponsestrue\showsolutionstrue}{%
+  \PackageError{colles}{Mode inconnu : \collemode}%
+    {Valeurs possibles : enonce, indications, reponses, complet.}}}}}
 
 % --- Difficulté : étoiles pleines / vides (3 au maximum) --
 \usepackage{pifont}
@@ -164,13 +229,29 @@
   \foreach \i in {1,2,3}{\ifnum\i>#1 \ding{73}\else\ding{72}\fi}%
 }
 
+% --- Contexte (section / sous-section) pour l'index -------
+% Mis à jour par \sectionmark / \subsectionmark (voir main.tex).
+\newcommand{\exosecname}{}
+\newcommand{\exosubname}{}
+
 % --- Environnement exercise -------------------------------
 % \begin{exercise}{difficulté}[titre optionnel] ... \end{exercise}
+% Un \label{ex-...} placé juste après \begin{exercise} permet \cref{ex-...}.
 \newcounter{exercise}[section]
 \renewcommand{\theexercise}{\thesection.\arabic{exercise}}
+\renewcommand{\theHexercise}{\thesection.\arabic{exercise}}
+
+\makeatletter
+% Liste des exercices pour l'index : remplie depuis le .aux (2 compilations).
+\gdef\exolist{}
+\newcommand{\exoregister}[4]{\g@addto@macro\exolist{\exoentry{#1}{#2}{#3}{#4}}}
 
 \NewDocumentEnvironment{exercise}{m o}{%
   \refstepcounter{exercise}%
+  \IfValueTF{#2}%
+    {\def\exoctx{#2}}%
+    {\edef\exoctx{\ifx\exosubname\empty\exosecname\else\exosubname\fi}}%
+  \protected@write\@auxout{}{\string\exoregister{#1}{\theexercise}{\thepage}{\exoctx}}%
   \begin{tcolorbox}[
     breakable,
     enhanced jigsaw,
@@ -186,17 +267,55 @@
 }{%
   \end{tcolorbox}%
 }
+\makeatother
 
-% --- Environnement solution (masquable, hors cadre) -------
-\NewEnviron{solution}{%
-  \ifshowsolutions
-    \par\noindent{\itshape\scshape Solution.}\ \BODY\par\medskip
+% Renvoi discret en fin d'énoncé : \voiraussi{ex-a,ex-b}
+\newcommand{\voiraussi}[1]{\par\smallskip\noindent{\small\itshape Voir aussi : \cref{#1}.}}
+
+% --- Indication / réponse / solution (masquables, hors cadre) ---
+\definecolor{indcolor}{rgb}{0.72,0.38,0.00}
+\definecolor{repcolor}{rgb}{0.00,0.42,0.20}
+\definecolor{solcolor}{rgb}{0.12,0.22,0.58}
+
+% \exoaside{couleur}{libellé}{corps}
+\NewDocumentCommand{\exoaside}{m m m}{%
+  \begin{tcolorbox}[
+    enhanced jigsaw, breakable, blanker,
+    borderline west={1.2pt}{0pt}{#1},
+    left=9pt, right=0pt, top=1pt, bottom=1pt,
+    before skip=0.7em, after skip=0.9em,
+  ]%
+  {\scshape\color{#1}#2.}\enspace #3%
+  \end{tcolorbox}%
+}
+
+\NewEnviron{indication}{\ifshowindications\exoaside{indcolor}{Indication}{\BODY}\fi}
+\NewEnviron{reponse}{\ifshowreponses\exoaside{repcolor}{Réponse}{\BODY}\fi}
+\NewEnviron{solution}{\ifshowsolutions\exoaside{solcolor}{Solution}{\BODY}\fi}
+
+% --- Index des exercices par difficulté -------------------
+% \exoentry{niveau}{numéro}{page}{contexte} : n'affiche que le niveau \exolvl en cours.
+\newcommand{\exoentry}[4]{%
+  \ifnum#1=\exolvl\relax
+    \noindent\hyperlink{exercise.#2}{Ex.~#2}\enspace\textit{#4}\dotfill\ p.~#3\par
   \fi
+}
+
+\newcommand{\exoindex}{%
+  \section*{Index des exercices par difficulté}%
+  \addcontentsline{toc}{section}{Index des exercices par difficulté}%
+  \markboth{\MakeUppercase{Index par difficulté}}{}%
+  \begin{multicols}{2}%
+  \small
+  \foreach \exolvl/\exolbl in {1/Accessibles,2/Intermédiaires,3/Difficiles}{%
+    \par\medskip\noindent{\bfseries\exodifficulty{\exolvl}\enspace\exolbl}\par\smallskip
+    \exolist
+  }%
+  \end{multicols}%
 }
 
 \theoremstyle{plain}
 % Package de gestion des figures géométriques en maths.
-\usepackage{tikz} 
 
 %New colors defined below
 \definecolor{codegreen}{rgb}{0,0.6,0}
@@ -253,6 +372,4 @@
  \usepackage[version=4]{mhchem}
 % graphes
 \usepackage{pgfplots} 
-\pgfplotsset{width=0.9\linewidth,compat=1.9} 
-\newcommand{\lfa}{\Leftrightarrow}
-\newcommand{\N}{\mathbb{N}}
+\pgfplotsset{width=0.9\linewidth,compat=1.9}

@@ -11,17 +11,11 @@
 \fancyhead{}
 \fancyhead[L]{Sujets de colles}
 \fancyhead[R]{\leftmark}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\abs}[1]{\lvert#1 \rvert}
 
-
-\ifdefined\hidesolutions
-  \showsolutionsfalse
-\else
-  \showsolutionstrue
-\fi
-
-
+% Mémorise la section / sous-section courante (utilisées par l'index des exercices).
+% À placer après \pagestyle{fancy}, qui redéfinit \sectionmark.
+\def\sectionmark#1{\markboth{\MakeUppercase{\thesection.\ #1}}{}\gdef\exosecname{#1}\gdef\exosubname{}}
+\def\subsectionmark#1{\gdef\exosubname{#1}}
 
 \begin{document}
 \maketitle
@@ -29,23 +23,39 @@ Un petit florilège des exercices de colle qui sont tombés en khôlle de mathé
 
 Parfois, la solution des exercices n'est pas mise, en général parce que l'exercice était assez simple (ou que j'ai la flemme).
 
-La difficulté des exercices est indiquée avec des étoiles, plus il y à d'étoiles, plus c'est difficile)
-\tableofcontents
+La difficulté des exercices est indiquée avec des étoiles : plus il y a d'étoiles, plus c'est difficile.
+Selon la version du document, un exercice peut être suivi d'une \textbf{indication}, d'une \textbf{réponse} (résultat final seul) et d'une \textbf{solution} rédigée.
+
+{\hypersetup{linkcolor=black}\tableofcontents}
+
+\clearpage
+\exoindex
+\clearpage
 
 \section{Applications et fonctions}
 \subsection{Bijections, injections etc etc}
 
-\begin{exercise}{1}[Une bijection de $\mathbb{R} \to { ]-1, 1[ }$]
+\begin{exercise}{1}[Une bijection de $\R \to \intoo{-1}{1}$]
+  \label{ex-bijection}
   Soit $f:\R \to \R$, $f(x) = \frac{x}{1+\abs{x}}$
   \begin{enumerate}
     \item Montrer que $f$ est injective.
-    \item Montrer que $f(\R) \subset ]-1,1[$.
-    \item Soit $y \in]-1,1[$. Résoudre $f(x) = y$. En déduire que l'application $g:\R \mapsto ]-1,1[$ induite par $f$ est bijective et expliciter $g^{-1}$.
-    \item Déterminer $f^{-1}\left(\left[0, \frac{3}{2}\right]\right)$ et $f\left(\rbrack-\infty,0\rbrack\right)$
+    \item Montrer que $f(\R) \subset \intoo{-1}{1}$.
+    \item Soit $y \in \intoo{-1}{1}$. Résoudre $f(x) = y$. En déduire que l'application $g:\R \to \intoo{-1}{1}$ induite par $f$ est bijective et expliciter $g^{-1}$.
+    \item Déterminer $f^{-1}\left(\intcc{0}{\frac{3}{2}}\right)$ et $f\left(\intoc{-\infty}{0}\right)$
   \end{enumerate}
+  \voiraussi{ex-images,ex-groupe}
 \end{exercise}
 
+\begin{reponse}
+  \begin{enumerate}
+    \item[3.] $g^{-1}(y) = \dfrac{y}{1-\abs{y}}$.
+    \item[4.] $f^{-1}\left(\intcc{0}{\frac{3}{2}}\right) = \intco{0}{+\infty}$ et $f\left(\intoc{-\infty}{0}\right) = \intoc{-1}{0}$.
+  \end{enumerate}
+\end{reponse}
+
 \begin{exercise}{2}[Images directes et réciproques]
+  \label{ex-images}
   Soit $f:E\to F$, $A,B\subset E$ et $C,D \subset F$
   \begin{enumerate}
     \item Montrer que $f(A\cap B) \subset f(A)\cap f(B)$ et que $f^{-1}(C\cap D) = f^{-1}(C)\cap f^{-1}(D)$.
@@ -53,13 +63,15 @@ La difficulté des exercices est indiquée avec des étoiles, plus il y à d'ét
     \item Réciproquement, on suppose que $f(A\cap B) = f(A)\cap f(B)$ pour tous $A,B\subset E$. Montrer que $f$ est injective (prendre $A=\{x\}$, $B=\{x'\}$).
     \item Montrer que $f(f^{-1}(C)) = C\cap f(E)$ et que $A\subset f^{-1}(f(A))$.
   \end{enumerate}
+  \voiraussi{ex-bijection}
 \end{exercise}
 
 \begin{exercise}{2}[Propriétés de relations binaires]
-  On considère sur $\R$ les relations $x\mathcal{R}_1y \lfa \abs{x-y}\leq1$, $x\mathcal{R}_2y \lfa x-y \in \mathbb{Q}$, $x\mathcal{R}_3y \lfa \abs{x}\leq\abs{y}$.
+  \label{ex-relations}
+  On considère sur $\R$ les relations $x\mathcal{R}_1y \lfa \abs{x-y}\leq1$, $x\mathcal{R}_2y \lfa x-y \in \Q$, $x\mathcal{R}_3y \lfa \abs{x}\leq\abs{y}$.
   \begin{enumerate}
     \item Pour chacune, étudier réflexivité, symétrie, antisymétrie et transitivité.
-    \item Pour $\mathcal{R}_2$, décrire la classe de $0$ et celle de $\sqrt{2}$ (on admet que $\sqrt{2} \notin \mathbb{Q}$). Ces classes sont-elles égales ?
+    \item Pour $\mathcal{R}_2$, décrire la classe de $0$ et celle de $\sqrt{2}$ (on admet que $\sqrt{2} \notin \Q$). Ces classes sont-elles égales ?
     \item Pour $\mathcal{R}_3$, définir $x \sim y \lfa x\mathcal{R}_3y \land y \mathcal{R}_3 x$. Montrer que $\sim$ est une relation d'équivalence et décrire ses classes.
   \end{enumerate}
 \end{exercise}
@@ -67,38 +79,52 @@ La difficulté des exercices est indiquée avec des étoiles, plus il y à d'ét
 \subsection{Fonctions usuelles}
 
 \begin{exercise}{2}
+  \label{ex-ln}
   Soient $a, b \in \R^*_+$, $a\leq b$.
   Montrer que :
   \[\ln \left( 1 + \frac{a}{b}\right)\ln\left(1+\frac{b}{a}\right) \leq {(\ln 2)}^2\]
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   Il faut poser la fonction $f:x\mapsto \frac{\ln(1+ax)}{\ln(1+bx)}$, puis étudier ses variations (elle est croissante), puis utiliser la croissance pour avoir $f\left(\frac 1 a\right)\geq f\left(\frac 1 b\right)$ et en déduire ce qu'il faut pour tuer l'exercice.
-\end{solution}
+\end{indication}
 
 \subsection{Équations fonctionnelles}
 
 \begin{exercise}{1}
+  \label{ex-fonctionnelle}
   Trouver les $f\in\R^{\R^*}$ qui vérifient l'équation fonctionnelle :
   \[f(x)+3f\left(\frac 1 x\right) = x^2\]
 \end{exercise}
 
-\begin{solution}
-  Raisonnement par analyse synthèse.\\
+\begin{indication}
+  Raisonnement par analyse synthèse.
+
   Remplacer $x$ par $\frac 1 x$ puis substituer ce dont on a besoin et conclure (bien penser à faire la synthèse).
-\end{solution}
+\end{indication}
+
+\begin{reponse}
+  Une seule solution : $f(x) = \dfrac{3-x^4}{8x^2}$.
+\end{reponse}
 
 \section{Sommes et produits}
 
 \begin{exercise}{2}
+  \label{ex-somme-binomiale}
   Calculer :
   \[\sum_{\substack{k=0\\k\equiv0 \ [3]}}^n \binom{n}{k}\]
 \end{exercise}
+
+\begin{reponse}
+  $\displaystyle \frac{2^n+2\cos\left(\frac{n\pi}{3}\right)}{3}$
+\end{reponse}
 
 \begin{solution}
   \[S_1 = {(1+1)}^n = 2^n = \sum_{k=0}^n\binom{n}{k}\]
   \[S_j = {(1+j)}^n = e^{\frac{ni\pi}{3}} = \sum_{k=0}^n\binom{n}{k} j^k\]
   \[S_{\bar{\jmath}} = {(1+\bar{\jmath})}^n = e^{-\frac{ni\pi}{3}} = \sum_{k=0}^n\binom{n}{k} \bar{\jmath}^k\]
+
+  (car $1+j=-j^2=e^{\frac{i\pi}{3}}$.)
 
   \[S_1+S_j+S_{\bar{\jmath}} = \sum_{k=0}^n(1+j^k+\bar{\jmath}^k)\binom{n}{k}\]
 
@@ -108,77 +134,104 @@ La difficulté des exercices est indiquée avec des étoiles, plus il y à d'ét
   \[S_1+S_j+S_{\bar{\jmath}} = 3\sum_{\substack{k=0\\k\equiv0 \ [3]}}^n \binom{n}{k}\]
 
   Et donc :
-  \[\sum_{\substack{k=0\\k\equiv0 \ [3]}}^n \binom{n}{k} = \frac{2^n+e^{\frac{ni\pi}{3}}+e^{-\frac{ni\pi}{3}}}{3}\]
+  \[\sum_{\substack{k=0\\k\equiv0 \ [3]}}^n \binom{n}{k} = \frac{2^n+e^{\frac{ni\pi}{3}}+e^{-\frac{ni\pi}{3}}}{3} = \frac{2^n+2\cos\left(\frac{n\pi}{3}\right)}{3}\]
 \end{solution}
 
 \begin{exercise}{2}
-  Calculer la somme suivante : \[\sum_{1\leq i,j\leq n} \lvert i - j \rvert\]
+  \label{ex-somme-abs}
+  Calculer la somme suivante : \[\sum_{1\leq i,j\leq n} \abs{i - j}\]
 \end{exercise}
+
+\begin{reponse}
+  $\displaystyle \frac{n(n^2-1)}{3}$
+\end{reponse}
 
 \section{Arithmétique}
 \subsection{Valuations $p$-adiques}%
 \label{sub:valuations p-adiques}
 
 \begin{exercise}{3}
+  \label{ex-valuations}
   \begin{enumerate}
-    \item Montrer à l'aide des valuations $p$-adiques que $ab=(a\wedge b)(a\vee b)$ pour $a, b \in \mathbb{N}^*$. Déterminer alors tous les couples $(a, b) \in (\mathbb{N}^*)^2$ tels que $a\wedge b = 12$ et $a \vee b = 504$.
-    \item Soit $p$ premier et $n \in~\mathbb{N}^*$. Montrer que $v_p(n!) = \sum_{k\geq 1} \left\lfloor \frac{n}{p^k} \right\rfloor$. 
+    \item Montrer à l'aide des valuations $p$-adiques que $ab=(a\wedge b)(a\vee b)$ pour $a, b \in \N^*$. Déterminer alors tous les couples $(a, b) \in (\N^*)^2$ tels que $a\wedge b = 12$ et $a \vee b = 504$.
+    \item Soit $p$ premier et $n \in \N^*$. Montrer que $v_p(n!) = \sum_{k\geq 1} \floor*{\frac{n}{p^k}}$.
     \item Par combien de zéros se termine l'écriture décimale de $1000!$ ?
     \item Montrer que pour tout $n\geq 2$, le nombre $H_n = 1+\frac{1}{2}+\frac{1}{3}+ \cdots+\frac{1}{n}$ n'est pas un entier.
     \item Montrer que $\binom{2n}{n}$ est pair pour tout $n\geq 1$.
   \end{enumerate}
+  \voiraussi{ex-binom-premier}
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   \begin{enumerate}
     \item Utiliser la définition du pgcd et du ppcm avec les valuations $p$-adiques et ne pas oublier que $\max (a, b) + \min (a, b) = a+b$.
-    \item On dénombrera pour chaque $k$ les multiples de $p^k$ dans $\llbracket 1, n \rrbracket$. Compter les multiples et compter combien de fois ils apparaissent.
+    \item On dénombrera pour chaque $k$ les multiples de $p^k$ dans $\ent{1}{n}$. Compter les multiples et compter combien de fois ils apparaissent.
     \item Se servir de la question précédente en calculant la valuation $5$-adique.
     \item On pourra poser $L=1\vee 2 \vee \cdots \vee n$, $k$ tel que $2^k \leq n < 2^{k+1}$, et étudier la valuation $2$-adique de chaque terme de $L H_n$. Ce qui permet d'isoler un terme en particulier et de conclure.
-    \item On pourra écrire $v_2\left(\binom{2n}{n} \right)= \sum_{k\geq 1} \left(\left\lfloor \frac{2n}{2^k}\right\rfloor - 2\left\lfloor \frac{n}{2^k}\right\rfloor\right)$ 
-          et choisir un bon indice $k$. On cherche donc un $k$ tel que $\left(\left\lfloor \frac{2n}{2^k}\right\rfloor - 2\left\lfloor \frac{n}{2^k}\right\rfloor\right)$ n'est pas nul, ce qui permet immédiatement d'avoir que $\binom{2n}{n}$ est divisible par $2$.
+    \item On pourra écrire $v_2\left(\binom{2n}{n} \right)= \sum_{k\geq 1} \left(\floor*{\frac{2n}{2^k}} - 2\floor*{\frac{n}{2^k}}\right)$
+          et choisir un bon indice $k$. On cherche donc un $k$ tel que $\left(\floor*{\frac{2n}{2^k}} - 2\floor*{\frac{n}{2^k}}\right)$ n'est pas nul, ce qui permet immédiatement d'avoir que $\binom{2n}{n}$ est divisible par $2$.
   \end{enumerate}
-\end{solution}
+\end{indication}
+
+\begin{reponse}
+  \begin{enumerate}
+    \item[1.] $(a,b)\in\{(12,504),\,(24,252),\,(36,168),\,(72,84)\}$ et les couples symétriques $(b,a)$.
+    \item[3.] $249$ zéros.
+  \end{enumerate}
+\end{reponse}
 
 \subsection{Arithmétique et coefficients binomiaux}
 Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 
 \begin{exercise}{2}
-  Montrer que $n$ est premier si et seulement si $\forall k \in \llbracket 1~;~n-1\rrbracket$, $n\mid\binom{n}{k}$.
+  \label{ex-binom-premier}
+  Montrer que $n$ est premier si et seulement si $\forall k \in \ent{1}{n-1}$, $n\mid\binom{n}{k}$.
+  \voiraussi{ex-valuations}
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   Sens $\Rightarrow$ plutôt facile, bien penser à dire que $n$ est premier pour pouvoir le factoriser.
 
   Sens $\Leftarrow$ :
   Faire par l'absurde en supposant que $n$ est composé puis voir que $n\nmid\binom{n}{k}$.
-\end{solution}
+\end{indication}
 
 \section{Trigonométrie}
 \subsection{Calcul de valeurs trigonométriques}%
 \label{sub:Calcul de valeur trigonométrique }
 
 \begin{exercise}{1}
+  \label{ex-cos-pi7}
   Calculer :
   \[\cos\left(\frac{\pi}{7}\right)\cos\left(\frac{2\pi}{7}\right)\cos\left(\frac{3\pi}{7}\right)\]
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   Multiplier par $\sin\left(\frac{\pi}{7}\right)$ et remarquer que $\sin\left(\frac{3\pi}{7}\right) = \sin\left(\frac{4\pi}{7}\right)$.
-\end{solution}
+\end{indication}
+
+\begin{reponse}
+  $\dfrac{1}{8}$
+\end{reponse}
 
 \begin{exercise}{2}
+  \label{ex-cos-pi10}
   Calculer $\cos \left( \frac{\pi}{10} \right)$.
 \end{exercise}
 
-\begin{solution}
-  D'abord, il faut dé linéariser $\cos 5x$ puis évaluer l'expression obtenue en $\frac{\pi}{10}$ et l'on obtient un polynôme de degré 4 que l'on peut réécrire en un polynôme de degré 2 que l'on peut aisément résoudre.
-\end{solution}
+\begin{indication}
+  D'abord, il faut exprimer $\cos 5x$ comme un polynôme de $\cos x$ puis évaluer l'expression obtenue en $\frac{\pi}{10}$ et l'on obtient un polynôme de degré 4 que l'on peut réécrire en un polynôme de degré 2 que l'on peut aisément résoudre.
+\end{indication}
+
+\begin{reponse}
+  $\cos\left(\frac{\pi}{10}\right) = \sqrt{\dfrac{5+\sqrt{5}}{8}} = \dfrac{\sqrt{10+2\sqrt{5}}}{4}$
+\end{reponse}
 
 \subsection{Avec des fonctions trigonométriques à étudier}%
 \label{sub:Avec des fonctions trigonométrique à étudier}
 
 \begin{exercise}{2}
+  \label{ex-arcsin}
   Soit $f:x \mapsto \arcsin\left(2x\sqrt{1-x^2}\right)$
   \begin{itemize}
     \item Donner son ensemble de définition et de dérivabilité.
@@ -187,30 +240,44 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
   \end{itemize}
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   \begin{itemize}
-    \item Ensemble de définition : assez trivial ($\arcsin$ défini sur $[-1, 1]$).
+    \item Ensemble de définition : assez trivial ($\arcsin$ défini sur $\intcc{-1}{1}$).
     \item Ensemble de dérivabilité : chercher les moments où $2x\sqrt{1-x^2}=\pm 1$ (il y a trois intervalles différents) et éviter les points où ce n'est pas dérivable.
     \item Dérivée : choisir un des intervalles où la fonction est dérivable et dériver comme composée de fonctions, on repérera une fonction dont la dérivée est la même. Deux fonctions dont les dérivées sont égales sont égales modulo une constante, il faut donc chercher cette constante sur chaque intervalle où $f$ est dérivable.
   \end{itemize}
-\end{solution}
+\end{indication}
+
+\begin{reponse}
+  \begin{itemize}
+    \item $f$ est définie sur $\intcc{-1}{1}$ et dérivable sur $\intoo{-1}{1}\setminus\left\{-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2}\right\}$.
+    \item $f'(x) = \dfrac{2}{\sqrt{1-x^2}}$ si $\abs{x}<\frac{\sqrt{2}}{2}$ et $f'(x) = -\dfrac{2}{\sqrt{1-x^2}}$ si $\frac{\sqrt{2}}{2}<\abs{x}<1$.
+    \item $f(x) = 2\arcsin x$ sur $\intcc{-\frac{\sqrt{2}}{2}}{\frac{\sqrt{2}}{2}}$, \quad $f(x) = \pi - 2\arcsin x$ sur $\intcc{\frac{\sqrt{2}}{2}}{1}$, \quad $f(x) = -\pi - 2\arcsin x$ sur $\intcc{-1}{-\frac{\sqrt{2}}{2}}$.
+  \end{itemize}
+\end{reponse}
 
 \section{Nombres complexes}%
 \label{sec:Nombres complexes}
 
 \begin{exercise}{1}
-  Déterminer $\sup_{\lvert z \rvert \leq 1} \lvert z^3+2iz\rvert$.
+  \label{ex-sup-complexe}
+  Déterminer $\sup_{\abs{z} \leq 1} \abs{z^3+2iz}$.
+  \voiraussi{ex-delta}
 \end{exercise}
+
+\begin{reponse}
+  $3$, atteint en $z=e^{i\pi/4}$.
+\end{reponse}
 
 \begin{solution}
   \begin{itemize}
-    \item $\forall z \in \mathbb{C}$ tel que $\lvert z \rvert \leq 1$ :
+    \item $\forall z \in \C$ tel que $\abs{z} \leq 1$ :
     \begin{align*}
-      \lvert z^3+2iz \rvert &\leq \lvert z^3 \rvert +\lvert 2iz \rvert \\
-                            &\leq \lvert z \rvert^3 +2 \lvert z \rvert 
+      \abs{z^3+2iz} &\leq \abs{z^3} +\abs{2iz} \\
+                    &\leq \abs{z}^3 +2 \abs{z} 
     \end{align*}
-    donc $\lvert z^3+2iz \rvert \leq 3$ par inégalité triangulaire.
-    \item On cherche si on peut obtenir une égalité au lieu d'une inégalité, on peut intuiter assez aisément le maximum, et on a bien que pour ce nombre $\lvert z^3+2iz \rvert = 3$.
+    donc $\abs{z^3+2iz} \leq 3$ par inégalité triangulaire.
+    \item On cherche si on peut obtenir une égalité au lieu d'une inégalité, on peut intuiter assez aisément le maximum, et on a bien que pour ce nombre $\abs{z^3+2iz} = 3$. Par exemple, pour $z=e^{i\pi/4}$ : $z^3+2iz = e^{3i\pi/4}+2e^{3i\pi/4} = 3e^{3i\pi/4}$.
   \end{itemize}
 \end{solution}
 
@@ -220,60 +287,95 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 \label{sub:Limites de suites}
 
 \begin{exercise}{2}
+  \label{ex-rec-quadratique}
   Étudier la suite définie par : \[
-    u_0 \in \mathbb{R}_+ \land \forall n \in~\mathbb{N}, \ u_{n+1} = 1+\frac{1}{4}u_n^2
+    u_0 \in \R_+ \land \forall n \in \N, \ u_{n+1} = 1+\frac{1}{4}u_n^2
   \]
+  \voiraussi{ex-radicaux}
 \end{exercise}
 
+\begin{reponse}
+  $(u_n)$ est croissante. Si $u_0\leq 2$, elle converge vers $2$ (et est constante si $u_0=2$) ; si $u_0>2$, elle tend vers $+\infty$.
+\end{reponse}
+
 \begin{exercise}{1}
+  \label{ex-serie-alternee}
   Soit $(u_n)$ une suite décroissante de limite nulle. On pose : \[
     S_n = \sum_{k=1}^n (-1)^k u_k
   \]
   Étudier le comportement de la suite $(S_n)$.
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   On pourra s'intéresser à $(S_{2n})$ et $(S_{2n+1})$. (On verra que ces deux suites sont adjacentes et après on est heureux :D).
-\end{solution}
+\end{indication}
+
+\begin{reponse}
+  $(S_n)$ converge.
+\end{reponse}
 
 \begin{exercise}{3}
-  Soit $(a_n)_{n\in \mathbb{N}}$ une suite réelle bornée vérifiant : \[
-    \forall n \in~\mathbb{N}^*, \ a_{n+1} \leq \frac{1}{3}a_n + \frac{2}{3} a_{n-1} 
+  \label{ex-suite-bornee}
+  Soit $(a_n)_{n\in \N}$ une suite réelle bornée vérifiant : \[
+    \forall n \in \N^*, \ a_{n+1} \leq \frac{1}{3}a_n + \frac{2}{3} a_{n-1} 
   \]
   \begin{enumerate}
-    \item Montrer que $\left( a_{n+1} + \frac{2}{3}a_n \right)_{n \in~\mathbb{N}}$ est convergente. On note $\lambda$ sa limite.
-    \item Soit $\epsilon > 0$. Pour $n \in~\mathbb{N}$, on pose $u_n = a_n - \frac{3}{5}\lambda$. Montrer qu'il existe $n_0 \in \mathbb{N}$ tel que l'on ait $\lvert u_{n+1} \rvert \leq \frac{2}{3}\lvert u_n \rvert + \epsilon$ pour tout $n\geq n_0$.
+    \item Montrer que $\left( a_{n+1} + \frac{2}{3}a_n \right)_{n \in \N}$ est convergente. On note $\lambda$ sa limite.
+    \item Soit $\epsilon > 0$. Pour $n \in \N$, on pose $u_n = a_n - \frac{3}{5}\lambda$. Montrer qu'il existe $n_0 \in \N$ tel que l'on ait $\abs{u_{n+1}} \leq \frac{2}{3}\abs{u_n} + \epsilon$ pour tout $n\geq n_0$.
     \item Étudier la convergence de la suite $(a_n)_{n\in\N}$.
   \end{enumerate}
 \end{exercise}
 
+\begin{reponse}
+  \begin{enumerate}
+    \item[3.] $(a_n)$ converge, et $\lim a_n = \frac{3}{5}\lambda$.
+  \end{enumerate}
+\end{reponse}
+
 \begin{exercise}{2}
+  \label{ex-radicaux}
   D'après la formule de Viète (pas exactement le bon nom mais c'est ce qui était marqué dans mon énoncé) :\[
     \sqrt{2+\sqrt{2+\sqrt{2+{\sqrt{2+\sqrt{\cdots}}}}}} = 2
   \]
   \begin{enumerate}
     \item Réécrire cette formule et la montrer avec la notion de suite.
-    \item Pour $\alpha \in \mathbb{R}^*_+$, que vaut $\sqrt{\alpha+\sqrt{\alpha+\sqrt{\alpha+{\sqrt{\alpha+\sqrt{\cdots}}}}}}$ ?
+    \item Pour $\alpha \in \R^*_+$, que vaut $\sqrt{\alpha+\sqrt{\alpha+\sqrt{\alpha+{\sqrt{\alpha+\sqrt{\cdots}}}}}}$ ?
   \end{enumerate}
+  \voiraussi{ex-rec-quadratique}
 \end{exercise}
 
+\begin{reponse}
+  \begin{enumerate}
+    \item[2.] $\dfrac{1+\sqrt{1+4\alpha}}{2}$ (ce qui redonne $2$ pour $\alpha=2$).
+  \end{enumerate}
+\end{reponse}
+
 \begin{exercise}{3}
-  On pose pour tout entier naturel $n$ : $u_n = \sqrt{n} - \lfloor \sqrt{n} \rfloor$.
+  \label{ex-racine-fractionnaire}
+  On pose pour tout entier naturel $n$ : $u_n = \sqrt{n} - \floor{\sqrt{n}}$.
   \begin{enumerate}
     \item Étudier $\lim u_{n^2+n}$ et en déduire que $(u_n)$ ne converge pas.
     \item Soient $a$ et $b$ deux entiers naturels, $b\neq 0 \land a \le b$. Démontrer que $\lim u_{n^2b^2+2an} = \frac{a}{b}$.
-    \item Démontrer que tout élément de $\left[ 0;1 \right]$ est limite d'une suite extraite de $(u_n)$.
+    \item Démontrer que tout élément de $\intcc{0}{1}$ est limite d'une suite extraite de $(u_n)$.
   \end{enumerate}
 \end{exercise}
+
+\begin{reponse}
+  \begin{enumerate}
+    \item[1.] $\lim u_{n^2+n} = \frac{1}{2}$, alors que $u_{n^2}=0$ pour tout $n$.
+  \end{enumerate}
+\end{reponse}
 
 \section{Ensembles}%
 \label{sec:Ensembles}
 
 \begin{exercise}{1}
+  \label{ex-delta}
   \begin{enumerate}
-    \item Soit $A$ une partie non vide et bornée de $\mathbb{R}$. On note $B=\left\{ \lvert x-y \rvert , x,y \in A \right\}$.
+    \item Soit $A$ une partie non vide et bornée de $\R$. On note $B=\left\{ \abs{x-y} , x,y \in A \right\}$.
     \item On pose $\delta(A) = \sup B$. Prouver que $\delta(A) = \sup A - \inf A$.
   \end{enumerate}
+  \voiraussi{ex-sup-complexe}
 \end{exercise}
 
 \section{Groupes, anneaux, corps}%
@@ -283,10 +385,12 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 \label{sub:Groupes}
 
 \begin{exercise}{1}
-  Soit $G = \left] -1;1\right[$ et la loi $\star$ telle que $x \star y = \frac{x+y}{1+xy}$. Montrer que $(G, \star)$ est un groupe. 
+  \label{ex-groupe}
+  Soit $G = \intoo{-1}{1}$ et la loi $\star$ telle que $x \star y = \frac{x+y}{1+xy}$. Montrer que $(G, \star)$ est un groupe. 
+  \voiraussi{ex-bijection}
 \end{exercise}
 
-\begin{solution}
+\begin{indication}
   Il suffit de montrer que $(G,\star)$ est un magma associatif, ayant un élément neutre et dont tous les éléments sont inversibles : 
   \begin{description}
     \item[Magma] Montrer que c'est stable (on peut fixer $y$ puis dériver par rapport à $x$ et en déduire que l'image est bien dans $G$).
@@ -294,12 +398,13 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
     \item[Inversibles] L'inverse de $x$ est $-x$.
     \item[Neutre] $0$ est le neutre (faire le calcul).
   \end{description}
-\end{solution}
+\end{indication}
 
 \subsection{Anneaux}%
 \label{sub:Anneaux}
 
 \begin{exercise}{1}[Anneau de Boole]
+  \label{ex-boole}
   Soit $(A, +, \times)$ un anneau tel que $\forall x \in A, x^2=x$. Calculer $2x$.
 \end{exercise}
 

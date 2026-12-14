@@ -1,23 +1,28 @@
-#!/usr/bin/env zsh
+#!/usr/bin/env bash
+# Compile les quatre versions du document :
+#   main-enonce.pdf       énoncés seuls
+#   main-indications.pdf  énoncés + indications
+#   main-reponses.pdf     énoncés + indications + réponses
+#   main-complet.pdf      tout (solutions rédigées comprises)
+# Usage : ./build.sh [mode ...]     ex. ./build.sh complet
+#         ./build.sh clean          supprime les fichiers auxiliaires
+set -euo pipefail
+cd "$(dirname "$0")"
 
-# compile avec et sans solutions
+if [[ "${1:-}" == "clean" ]]; then
+  latexmk -C -jobname=main-enonce main.tex >/dev/null 2>&1 || true
+  rm -f main-*.{aux,log,toc,out,fls,fdb_latexmk,pdf} main.{aux,log,toc,out,fls,fdb_latexmk}
+  exit 0
+fi
 
+modes=("$@")
+[[ ${#modes[@]} -eq 0 ]] && modes=(enonce indications reponses complet)
 
-setopt errexit nounset pipefail
-cd "${0:A:h}"
-
-SRC=main.tex
-
-# Avec solutions
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -jobname=sujets_avec_solutions "$SRC"
-
-# Sans solutions (\hidesolutions est défini avant le chargement de main.tex)
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -jobname=sujets_sans_solutions \
-  -usepretex='\def\hidesolutions{1}' "$SRC"
-
-  # nettoyage des fichiers auxiliaires
-latexmk -c -jobname=sujets_avec_solutions "$SRC" >/dev/null
-latexmk -c -jobname=sujets_sans_solutions "$SRC" >/dev/null
-
+for mode in "${modes[@]}"; do
+  echo "==> $mode"
+  # latexmk relance pdflatex autant de fois que nécessaire (index, références).
+  latexmk -pdf -interaction=nonstopmode -halt-on-error \
+    -jobname="main-$mode" \
+    -pdflatex="pdflatex %O '\\def\\collemode{$mode}\\input{%S}'" \
+    main.tex
+done
