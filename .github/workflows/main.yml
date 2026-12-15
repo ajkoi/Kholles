@@ -43,8 +43,7 @@ jobs:
         run: |
           export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
           export FORCE_SOURCE_DATE=1
-          chmod +x compile.sh
-          ./compile.sh
+          bash compile.sh
 
       - name: Upload LaTeX logs on failure
         if: failure()
