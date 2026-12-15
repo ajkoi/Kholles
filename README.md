@@ -6,8 +6,8 @@ Une compilation d'éxercices de kholles, qui se remplit petit à petit.
 ## PDF
 Les pdf sont aussi dans le répertoire `pdf`
 
-- [Énoncés](https://ajkoi.github.io/Kholles/main-enonce.pdf)
-- [Version complète](https://ajkoi.github.io/Kholles/main-complet.pdf)
+- [Énoncés](https://ajkoi.github.io/Kholles/enonce.pdf)
+- [Version complète](https://ajkoi.github.io/Kholles/complet.pdf)
 - [Site avec tout](https://ajkoi.github.io/Kholles)
 
 ## Contribuer
