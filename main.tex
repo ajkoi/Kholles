@@ -521,6 +521,65 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
   \voiraussi{ex-sup-complexe}
 \end{exercise}
 
+\begin{exercise}{2}
+    On considère la partie de $\mathbb{R}$: \[
+        A=\left\{ \frac{1}{n}-\frac{1}{m},(n,m)\in \left( \mathbb{N}^* \right)^2  \right\} 
+    \]
+    \begin{enumerate}
+        \item Montrer que $A$ possède une borne supérieure et la déterminer.
+        \item S'agit il d'un minimum?
+    \end{enumerate}
+\end{exercise}
+
+\begin{indication}
+  \begin{enumerate}
+    \item Majorer séparément $\frac1n$ et $-\frac1m$. Pour montrer que le
+          majorant trouvé est le plus petit, fixer $n=1$ et faire tendre
+          $m$ vers $+\infty$ (caractérisation de la borne supérieure avec $\varepsilon$).
+    \item Se demander si la borne supérieure appartient à $A$. Remarquer aussi
+          que l'échange de $n$ et $m$ change $x$ en $-x$.
+  \end{enumerate}
+\end{indication}
+
+
+\begin{reponse}
+  \begin{enumerate}
+    \item $A$ est majorée et $\sup A = 1$.
+    \item Non : $1\notin A$, donc $A$ n'a pas de maximum. De plus $\inf A=-1\notin A$,
+          donc $A$ n'a pas de minimum non plus.
+  \end{enumerate}
+\end{reponse}
+
+\begin{solution}
+\begin{enumerate}
+  \item \emph{Existence.} L'ensemble $A$ est non vide ($0=\frac11-\frac11\in A$).
+  Pour tout $(n,m)\in(\mathbb{N}^*)^2$, on a $\frac1n\le 1$ et $\frac1m>0$, donc
+  \[
+    \frac1n-\frac1m<\frac1n\le 1 .
+  \]
+  Ainsi $1$ majore $A$. Comme $A$ est une partie non vide et majorée de $\mathbb{R}$,
+  elle admet une borne supérieure.
+
+  \emph{Valeur.} Soit $\varepsilon>0$. Choisissons $n=1$ et un entier
+  $m>\frac1\varepsilon$. Alors
+  \[
+    \frac11-\frac1m = 1-\frac1m > 1-\varepsilon .
+  \]
+  Donc aucun réel strictement inférieur à $1$ ne majore $A$ : $1$ est le plus petit
+  majorant, c'est-à-dire
+  \[
+    \boxed{\sup A = 1.}
+  \]
+
+  \item Si $1$ appartenait à $A$, il existerait $(n,m)$ tel que $\frac1n-\frac1m=1$.
+  Or on a montré que $\frac1n-\frac1m<1$ pour tout $(n,m)$ : c'est absurde.
+  Donc $\sup A=1\notin A$ : \emph{$A$ n'a pas de plus grand élément}.
+
+  De même, l'application $(n,m)\mapsto(m,n)$ montre que $A=-A$. Ainsi
+  $\inf A=-\sup A=-1$, et $-1\notin A$ : \emph{$A$ n'a pas non plus de plus petit élément}.
+\end{enumerate}
+\end{solution}
+
 \section{Groupes, anneaux, corps}%
 \label{sec:Groupes_anneaux_corps}
 
@@ -668,4 +727,23 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 
   \end{enumerate}
 \end{solution}
+
+
+\section{Polynômes}%
+\label{sec:Polynômes}
+
+\begin{exercise}{3}
+    \begin{enumerate}
+        \item Soit $P \in \mathbb{R}\left[ X \right] $ de degré $d \geq 1$ et de coefficient dominant $a$. 
+            Montrer que le polynôme $P(X+1) -P(X)$ est de degré $d-1$, de coefficient dominant $da$.
+        \item Déterminer un polynôme $P \in \mathbb{R}[X]$ de degré $4$ tel que: \[
+            P(X+1)-P(X) = X^3 \qquad \land \qquad P(0)=0
+        \]
+        \item En déduire, pour tout $n \in~\mathbb{N}$, une expression simplifiée de: \[
+                \sum_{k=0}^n k^3
+        \]
+    \end{enumerate}
+\end{exercise}
+
+
 \end{document}
