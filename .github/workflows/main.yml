@@ -23,13 +23,17 @@ jobs:
     runs-on: ubuntu-latest
     container: texlive/texlive:latest   # or a pinned tag, e.g. TL2025-historic
     steps:
+      - name: Ensure git is installed
+        run: |
+          if ! command -v git >/dev/null 2>&1; then
+            apt-get update
+            apt-get install -y --no-install-recommends git ca-certificates
+          fi
+
       - uses: actions/checkout@v4
 
-      - name: Install TeX Live
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y latexmk texlive-latex-extra texlive-lang-french \
-            texlive-science texlive-fonts-recommended lmodern
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Build all versions
         run: |
@@ -37,6 +41,18 @@ jobs:
           export FORCE_SOURCE_DATE=1
           chmod +x compile.sh
           ./compile.sh
+
+      - name: Upload LaTeX logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: latex-logs
+          path: |
+            *.log
+            *.aux
+            *.toc
+            *.out
+          if-no-files-found: ignore
 
       - name: Collect PDFs into pdf/
         run: |
