@@ -1,0 +1,106 @@
+name: Build, release and deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'pdf/**'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MODES: "enonce indications reponses complet"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      head_sha: ${{ steps.commit.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended texlive-lang-french \
+            texlive-science texlive-pictures
+
+      - name: Build all versions
+        run: |
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          export FORCE_SOURCE_DATE=1
+          chmod +x compile.sh
+          ./compile.sh
+
+      - name: Collect PDFs into pdf/
+        run: |
+          mkdir -p pdf
+          for mode in $MODES; do
+            if   [ -f "$mode.pdf" ];      then src="$mode.pdf"
+            elif [ -f "main-$mode.pdf" ]; then src="main-$mode.pdf"
+            else echo "::error::PDF for mode '$mode' not found"; exit 1
+            fi
+            cp "$src" "pdf/main-$mode.pdf"
+          done
+          ls -l pdf
+
+      - name: Commit compiled PDFs
+        id: commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf/
+          if git diff --cached --quiet; then
+            echo "No change in compiled files"
+          else
+            git commit -m "Update compiled PDFs [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Create a release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ steps.commit.outputs.head_sha }}
+          name: Build ${{ github.run_number }}
+          generate_release_notes: true
+          files: pdf/*.pdf
+
+      - name: Prepare the Pages site
+        run: |
+          mkdir -p site
+          cp pdf/*.pdf site/
+          {
+            echo '<!doctype html><html lang="fr"><meta charset="utf-8">'
+            echo '<title>Colles de maths</title><h1>Colles de maths</h1><ul>'
+            echo '<li><a href="main-enonce.pdf">Énoncés</a></li>'
+            echo '<li><a href="main-indications.pdf">Énoncés + indications</a></li>'
+            echo '<li><a href="main-reponses.pdf">Énoncés + indications + réponses</a></li>'
+            echo '<li><a href="main-complet.pdf">Version complète (solutions rédigées)</a></li>'
+            echo '</ul></html>'
+          } > site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
