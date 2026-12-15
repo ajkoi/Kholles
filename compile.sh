@@ -22,7 +22,7 @@ for mode in "${modes[@]}"; do
   echo "==> $mode"
   # latexmk relance pdflatex autant de fois que nécessaire (index, références).
   latexmk -pdf -interaction=nonstopmode -halt-on-error \
-    -jobname="main-$mode" \
+    -jobname="$mode" \
     -pdflatex="pdflatex %O '\\def\\collemode{$mode}\\input{%S}'" \
     main.tex
 done
