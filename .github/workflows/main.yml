@@ -65,7 +65,7 @@ jobs:
             elif [ -f "main-$mode.pdf" ]; then src="main-$mode.pdf"
             else echo "::error::PDF for mode '$mode' not found"; exit 1
             fi
-            cp "$src" "pdf/main-$mode.pdf"
+            mv "$src" "pdf/$mode.pdf"
           done
           ls -l pdf
 
