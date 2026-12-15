@@ -2,6 +2,9 @@
 
 Une compilation d'éxercices de kholles, qui se remplit petit à petit.
 
+Les fichiers sont disponibles dans le dossier `pdf` et sur le site web : https://ajkoi.github.io/Kholles/
+
+
 # Contribuer : ajouter un exercice
 
 ## Structure du projet
@@ -52,16 +55,8 @@ Par exemple:
 Par la suite, on peut compiler différentes versions incluant plus ou moins d'aides.
 ## Compiler et vérifier
 
-```bash
-./compile.sh
-```
+Le projet est compilé à chaque fois par github actions donc si possible, d'abord vérifier que ça compile chez soi, puis faire une PR.
 
-Cela produit `main-complet.pdf`,`main-indications.pdf`,`main-reponses.pdf` et `main-enonce.pdf`.
-Avant de proposer ta contribution, vérifie que :
-
-1. les deux PDF se compilent sans erreur ;
-2. l'exercice est dans le bon cadre, avec le bon nombre d'étoiles ;
-3. la solution apparaît dans le premier PDF et pas dans le second.
 
 ## Bonnes pratiques
 
