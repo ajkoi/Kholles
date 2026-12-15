@@ -2,66 +2,10 @@
 
 Une compilation d'éxercices de kholles, qui se remplit petit à petit.
 
-Les fichiers sont disponibles dans le dossier `pdf` et sur le site web : https://ajkoi.github.io/Kholles/
 
+## PDF
+- [Énoncés](https://<compte>.github.io/<depot>/main-enonce.pdf)
+- [Version complète](https://<compte>.github.io/<depot>/main-complet.pdf)
 
-# Contribuer : ajouter un exercice
-
-## Structure du projet
-
-- `main.tex` : le contenu (sections, exercices, solutions)
-- `preamble.tex` : la mise en forme (ne pas modifier sans en parler)
-- `compile.sh` : génère les PDF
-
-## Ajouter un exercice
-
-Dans `main.tex`, mettre l'exercice dans la bonne section et sous section.
-
-
-
-Les exercices utilisent des environnement prédéfinis.
-
-Par exemple:
-
-
-```latex
-\begin{exercise}{2}[Titre de l'exercice]
-  Énoncé de l'exercice...
-  \begin{enumerate}
-    \item Première question.
-    \item Deuxième question.
-  \end{enumerate}
-\end{exercise}
-
-\begin{solution}
-  Indications ou correction.
-\end{solution}
-```
-
-- **Premier argument `{2}`** (obligatoire) : la difficulté, de 1 à 3 étoiles.
-  - 1 : application directe du cours
-  - 2 : exercice standard
-  - 3 : exercice difficile
-- **Titre `[...]`** (optionnel) : à omettre s'il n'apporte rien
-  (`\begin{exercise}{2}` suffit).
-- **Numérotation** : automatique (1.1, 1.2, ...), ne pas numéroter à la main.
-
-## Les aides
-
-- `solution` : Pour indiquer tout le raisonnement.
-- `reponse` : Donne le résultat directement, sans le raisonnement.
-- `indication` : Donne quelques indications sans pour autant divulguer tout le raisonnement.
-
-Par la suite, on peut compiler différentes versions incluant plus ou moins d'aides.
-## Compiler et vérifier
-
-Le projet est compilé à chaque fois par github actions donc si possible, d'abord vérifier que ça compile chez soi, puis faire une PR.
-
-
-## Bonnes pratiques
-
-- Un exercice = un environnement `exercise` (pas d'imbrications d'exercices).
-- Utiliser les macros et notations de `preamble.tex` plutôt que d'en recréer.
-- Ne pas utiliser `verbatim` dans une solution (ça casse tout).
-- Faire des messages de pull request et de commit clairs.
-- Ne pas inclure les fichiers auxiliaires générés lors de la compilation (`.aux`, `.log`, etc)
+## Contribuer
+Voir [CONTRIBUTING.md](CONTRIBUTING.md).
