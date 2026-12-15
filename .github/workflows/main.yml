@@ -21,8 +21,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      head_sha: ${{ steps.commit.outputs.head_sha }}
+    container: texlive/texlive:latest   # or a pinned tag, e.g. TL2025-historic
     steps:
       - uses: actions/checkout@v4
 
