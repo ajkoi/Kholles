@@ -20,9 +20,12 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     container: texlive/texlive:latest   # or a pinned tag, e.g. TL2025-historic
+    timeout-minutes: 20
     steps:
+      # git must exist BEFORE checkout, otherwise checkout downloads a
+      # tarball without .git and the commit-back step cannot work
       - name: Ensure git is installed
         run: |
           if ! command -v git >/dev/null 2>&1; then
@@ -36,6 +39,7 @@ jobs:
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Build all versions
+        timeout-minutes: 10
         run: |
           export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
           export FORCE_SOURCE_DATE=1
@@ -111,6 +115,7 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
