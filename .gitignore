@@ -4,6 +4,6 @@
 *.fdb_latexmk
 *.out
 *.toc
-*.synctex.gz
+*.synctex*
 *.swp
 main.pdf

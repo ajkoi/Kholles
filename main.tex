@@ -32,6 +32,17 @@ d'une \textbf{solution} rédigée.
 \clearpage
 \exoindex
 \clearpage
+\section{Equations différentielles}%
+\label{sec:Equations différentielles}
+
+\begin{exercise}{3}[Une équation différentielle \og retournée \fg]
+    \begin{enumerate}
+        \item Déterminer les fonctions $f\in \mathcal{D}(\mathbb{R},\mathbb{R})$, telles que $\forall x \in \mathbb{R}, f'(x)=f(-x)$.
+        \item Même question avec l'équation $f'(x)+f(-x)= e^x$.
+    \end{enumerate}
+
+\end{exercise}
+
 
 \section{Applications et fonctions}
 \subsection{Bijections, injections etc etc}
@@ -174,6 +185,20 @@ d'une \textbf{solution} rédigée.
 \end{reponse}
 
 \section{Arithmétique}
+
+\begin{exercise}{3}[Entiers multiplicativement parfaits]
+Un entier $n \ge 2$ est dit \textit{multiplicativement parfait  }  s'il est égal au produit de tous ses 
+diviseurs positifs stricts c'est à dire si: \[
+    n=\prod_{\substack{ 1 \le d < n\\d\mid n}}
+\]
+Quels sont les entiers \textit{multiplicativement parfaits}?
+\end{exercise}
+
+\begin{reponse}
+   Il s'agit du produit de deux nombres premiers ou du cube d'un nombre premier
+\end{reponse}
+
+
 \subsection{PGCD}%
 \label{sub:PGCD}
 
@@ -230,7 +255,7 @@ Vérification : $126\times 2 - 35\times 7 = 252 - 245 = 7$.
     Conclusion : $\mathcal S=\{(2+5k,\,-7-18k)\;:\;k\in\mathbb Z\}$.
     \end{enumerate}
 \end{solution}
-\subsection{Valuations $p$-adiques}%
+\subsection{Valuations \texorpdfstring{$p$}{p}-adiques}%
 \label{sub:valuations p-adiques}
 
 \begin{exercise}{3}
@@ -440,6 +465,23 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
     \end{enumerate}
 \end{solution}
 
+
+
+\begin{exercise}{3}[Fractions égyptiennes]
+Pour $n \ge 1$ on note $A_n$ l'ensemble des $n$-uplets $(x_1,\dots,x_n)$ d'entiers naturels non nuls tels que $1 \le x_1 \le \cdots \le x_n$ et : \[
+    1 = \frac{1}{x_1}+\frac{1}{x_2}+\cdots+\frac{1}{x_n}
+\]
+\begin{enumerate}
+    \item Déterminer $A_1, A_2$ et $A_3$.
+    \item Montrer que $A_n$ est fini pour tout $n$ et que la suite $(\lvert A_n \lvert)_{n \in~\mathbb{N}} $ est croissante.
+\end{enumerate}
+\end{exercise}
+\subsection{Suites complexes}%
+\label{sub:Suites complexes}
+
+\begin{exercise}{3}[Une suite récurrente complexe]
+    Étudier la suite définir par $z_0=a\in \mathbb{C}$ et la relation de récurrence $z_{n+1}=\frac{z_n+\lvert z_n \lvert }{2}$
+\end{exercise}
 
 \subsection{Limites de suites}%
 \label{sub:Limites de suites}
@@ -718,6 +760,20 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 \section{Intégrales}%
 \label{sec:Intégrales}
 
+\subsection{Intégrales de fonctions trigonométriques}%
+\label{sub:Intégrales de fonctions trigonométriques}
+
+\begin{exercise}{3}[Intégrales de puissances de la tangente]
+    Pour $n \in~\mathbb{N}$, on pose $I_n=\int_{0}^{1} tan^nt\,\mathrm{d}t$
+    \begin{enumerate}
+        \item Calculer $I_0,I_1$ et $I_n+I_{n+1}$ pour tout $n \in~\mathbb{N}$.
+        \item Montrer que $(I_n)_{n\in\N}$ converge vers 0, puis déterminer la limite de $(nI_n)_{n\in\N}$.
+        \item En déduire la limite des suites de termes généraux \[
+                S_n=\sum_{k=0}^{n} \frac{(-1)^k}{2k+1}\qquad \text{et}\qquad T_n=\sum_{k=1}^{n} \frac{(-1)^{k-1}}{k}
+        \]
+    \end{enumerate}
+\end{exercise}
+
 \begin{exercise}{2}[Méthode du roi]
   On pose : \[
     I = \int_0^{\frac{\pi}{2}} \frac{\sin t}{\sin t + \cos t}\,
@@ -758,6 +814,17 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
   \end{enumerate}
 \end{solution}
 
+\section{Matrices}%
+\label{sec:Matrices}
+
+\begin{exercise}{3}[Produit de matrices]
+    Soient $A_1, A_2 \in \mathcal{M}_m(\mathbb{R})$. Pour $n \in~\mathbb{N}^*$, on note $C_n$ l'ensemble du produit de $n$ matrices choisies dans l'ensemble $\left\{ A_1,A_2 \right\} $. 
+    \begin{enumerate}
+        \item Si $A_1$ et $A_2$ commutent montrer que $\lvert C_n \lvert \le n+1$.
+        \item On prend $A_1 = \begin{pmatrix} 2&1\\0&1 \end{pmatrix}$ et $A_2=\begin{pmatrix} 2&0\\0&1 \end{pmatrix} $. Montrer que $\lvert C_n \lvert =2^n$. 
+    \end{enumerate}
+\end{exercise}
+
 
 \section{Polynômes}%
 \label{sec:Polynômes}
@@ -775,5 +842,12 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
     \end{enumerate}
 \end{exercise}
 
+\begin{exercise}{3}[Deux équations polynomiales]
+    
+    \begin{enumerate}
+        \item Déterminer les polynômes $P \in \mathbb{C}[X]$ tels que $P(X^2)=P(X)^2$
+        \item Déterminer les polynômes $P \in \mathbb{C}[X]$ tels que $P(X+1) -P(X)=P'(X)$
+    \end{enumerate}
+\end{exercise}
 
 \end{document}
