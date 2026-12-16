@@ -2,22 +2,10 @@
 
 C'est fort sympathique de votre part de bien vouloir participer!
 
+## Envoyer un exercice via les issues de github
 
-## 1. Préparer son environnement
 
-1. Forker le dépôt (bouton **Fork**), puis cloner son fork :
-   ```bash
-   git clone https://github.com/<votre-compte>/<depot>.git
-   cd <depot>
-   ```
-2. Installer une distribution LaTeX (TeX Live ou MiKTeX) avec `latexmk`
-   et le package français (`babel`).
-3. Créer une branche dédiée :
-   ```bash
-   git checkout -b ajout-exercice-suites
-   ```
-
-## 2. Écrire un exercice
+### Écrire un exercice
 
 - Ajouter l'exercice dans `main.tex` (ou le fichier concerné) avec
   l'environnement `exercice` : le premier argument est le nombre d'étoiles
@@ -32,9 +20,32 @@ C'est fort sympathique de votre part de bien vouloir participer!
 - Utiliser les macros de `preamble.tex` plutôt que de redéfinir ses
   propres commandes. Ne pas modifier `preamble.tex` sans en discuter
   d'abord dans une issue.
-- Pour renvoyer vers un autre exercice, utiliser `\label` / `\cref`.
+- Pour renvoyer vers un autre exercice, utiliser `\voiraussi{nom_de_l'exo}`.
 
-## 3. Compiler et vérifier
+### Envoyer l'éxercice
+Faire une issue avec code du problème (et de sa solution) dedans.
+
+
+## Contribuer directement au repo
+### 1. Préparer son environnement
+
+1. Forker le dépôt (bouton **Fork**), puis cloner son fork :
+   ```bash
+   git clone https://github.com/<votre-compte>/<depot>.git
+   cd <depot>
+   ```
+2. Installer une distribution LaTeX (TeX Live ou MiKTeX) avec `latexmk`
+   et le package français (`babel`).
+3. Créer une branche dédiée :
+   ```bash
+   git checkout -b ajout-exercice-suites
+   ```
+
+### 2. Écrire un exercice
+
+voir [comment ecrire un exercice](#écrire-un-exercice)
+
+### 3. Compiler et vérifier
 
 ```bash
 ./compile.sh            # compile les quatre versions
@@ -47,7 +58,7 @@ apparaît correctement (énoncé seul, avec indications, etc.).
 **Ne pas committer** les PDF ni les fichiers auxiliaires (`.aux`, `.log`…) :
 ils sont générés automatiquement.
 
-## 4. Proposer la modification
+### 4. Proposer la modification
 
 ```bash
 git add main.tex
@@ -58,7 +69,7 @@ git push origin ajout-exercice-suites
 Ouvrir ensuite une **pull request** vers `main`. Une vérification
 automatique compile le document ; elle doit être verte avant la relecture.
 
-## Conventions (si possible, si vous oubliez, c'est okay)
+### Conventions (si possible, si vous oubliez, c'est okay)
 
 - Un exercice (ou un sujet) par pull request. 
 - Messages de commit courts, à l'impératif ou au passé, en français.
