@@ -177,7 +177,7 @@ d'une \textbf{solution} rédigée.
 \subsection{PGCD}%
 \label{sub:PGCD}
 
-\begin{exercise}{2}
+\begin{exercise}{1}
   \begin{enumerate}
     \item A l'aide de l'algorithme d'Euclide, déterminer $126\wedge 35$.
     \item En déduire un couple $(u,v)\in \mathbb{Z}^2$, tel que $126u+35v=7$
@@ -411,6 +411,36 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
 
 \section{Suites}%
 \label{sec:Suites}
+
+\begin{exercise}{3}
+    On dira qu'une suite est \textit{pseudo-décroissante} si elle vérifie la propriété suivante: \[
+        \forall p \in \mathbb{N} ,n \in~\mathbb{N}, \exists , \forall n \ge N,  u_n \le u_p
+    \]
+    \begin{enumerate}
+        \item Une suite décroissante est-elle pseudo-décroissante? La réciproque est elle vraie?
+        \item Montrer qu'une suite pseudo-décroissante et minorée converge.
+        \item Montrer que si $(u_n)_{n\ge 0}$ est strictement positive et de limite nulle, alors elle est pseudo décroissante.
+    \end{enumerate}
+\end{exercise}
+\begin{solution}
+    \begin{enumerate}
+        \item Le sens direct est direct, la réciproque est fausse: \[
+            \begin{dcases}
+                u_0&=0\\
+                u_{n+1} &= \begin{dcases}
+                    u_n -2 \, \text{si $n$ pair}\\
+                    u_n +1 \, \text{si $n$ impair}
+                \end{dcases}
+            \end{dcases}
+        \]
+        est pseudo-décroissante mais n'est pas décroissante (elle descend en faisant des petits sauts).
+        \item De la même manière que pour une suite décroissante minorée.
+        \item Si $(u_n)_{n\in\N}$ est de limite nulle, alors $\forall \epsilon > 0, \exists N
+            \in~\mathbb{N}, \forall n>=N, u_n \le \epsilon$ on peut prendre les termes de $(u_n)_{n\in\N}$ comme valeurs de $\epsilon$ , ce qui correspond à la définition d'une suite pseudo-décroissante.
+    \end{enumerate}
+\end{solution}
+
+
 \subsection{Limites de suites}%
 \label{sub:Limites de suites}
 
@@ -521,7 +551,7 @@ Il n'y aura sûrement qu'un exercice ici, il est assez inclassable.
   \voiraussi{ex-sup-complexe}
 \end{exercise}
 
-\begin{exercise}{2}
+\begin{exercise}{1}
     On considère la partie de $\mathbb{R}$: \[
         A=\left\{ \frac{1}{n}-\frac{1}{m},(n,m)\in \left( \mathbb{N}^* \right)^2  \right\} 
     \]
