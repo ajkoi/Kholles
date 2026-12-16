@@ -101,10 +101,10 @@ jobs:
           {
             echo '<!doctype html><html lang="fr"><meta charset="utf-8">'
             echo '<title>Colles de maths</title><h1>Colles de maths</h1><ul>'
-            echo '<li><a href="main-enonce.pdf">Énoncés</a></li>'
-            echo '<li><a href="main-indications.pdf">Énoncés + indications</a></li>'
-            echo '<li><a href="main-reponses.pdf">Énoncés + indications + réponses</a></li>'
-            echo '<li><a href="main-complet.pdf">Version complète (solutions rédigées)</a></li>'
+            echo '<li><a href="enonce.pdf">Énoncés</a></li>'
+            echo '<li><a href="indications.pdf">Énoncés + indications</a></li>'
+            echo '<li><a href="reponses.pdf">Énoncés + indications + réponses</a></li>'
+            echo '<li><a href="complet.pdf">Version complète (solutions rédigées)</a></li>'
             echo '<li><a href="https://github.com/ajkoi/Kholles">Lien vers le Github</a></li>'
             echo '</ul></html>'
           } > site/index.html
